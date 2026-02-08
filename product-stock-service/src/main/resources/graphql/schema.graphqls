@@ -1,0 +1,12 @@
+type Query {
+  getProducts: [Product!]!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  stockQuantity: Int!
+  updatedAt: String!
+}

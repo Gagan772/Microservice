@@ -1,0 +1,418 @@
+{
+  "info": {
+    "name": "Shop & Product Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for REST, GraphQL, SOAP and bidirectional service interaction checks"
+  },
+  "variable": [
+    {
+      "key": "shop_base_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "product_base_url",
+      "value": "http://localhost:8082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Shop Management Service",
+      "item": [
+        {
+          "name": "1) Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-ID",
+                "value": "req-2001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"productId\": 1,\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{shop_base_url}}/orders",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2) Get Order By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-ID",
+                "value": "req-2002"
+              }
+            ],
+            "url": {
+              "raw": "{{shop_base_url}}/orders/1",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3) Get Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-ID",
+                "value": "req-2003"
+              }
+            ],
+            "url": {
+              "raw": "{{shop_base_url}}/customers",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4) GraphQL getOrders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { getOrders { id customerId productId quantity status createdAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{shop_base_url}}/graphql",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5) SOAP createCustomer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "createCustomer"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:cus=\"http://example.com/shop/customer\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <cus:CreateCustomerRequest>\n      <cus:name>Charlie Brown</cus:name>\n      <cus:email>charlie@example.com</cus:email>\n    </cus:CreateCustomerRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{shop_base_url}}/ws",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11) Get Shop Interaction Logs (received from Product)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{shop_base_url}}/integration/interactions",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "integration",
+                "interactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13) Shop Receive Interaction (Internal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-ID",
+                "value": "req-int-shop-1"
+              },
+              {
+                "key": "X-Source-Service",
+                "value": "PRODUCT-MS"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceService\": \"PRODUCT-MS\",\n  \"sourceApi\": \"/products\",\n  \"sourceMethod\": \"GET\",\n  \"requestId\": \"req-int-shop-1\",\n  \"details\": \"Manual interaction test to shop\",\n  \"timestamp\": \"2026-02-08T00:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{shop_base_url}}/integration/interactions",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "integration",
+                "interactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "15) Shop WSDL",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{shop_base_url}}/ws/customers.wsdl",
+              "host": [
+                "{{shop_base_url}}"
+              ],
+              "path": [
+                "ws",
+                "customers.wsdl"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Stock Service",
+      "item": [
+        {
+          "name": "6) Get Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-ID",
+                "value": "req-3001"
+              }
+            ],
+            "url": {
+              "raw": "{{product_base_url}}/products",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7) Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-ID",
+                "value": "req-3002"
+              }
+            ],
+            "url": {
+              "raw": "{{product_base_url}}/products/1",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8) Reduce Stock",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-ID",
+                "value": "req-3003"
+              },
+              {
+                "key": "X-Source-Service",
+                "value": "SHOP-MS"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{product_base_url}}/stock/reduce",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "stock",
+                "reduce"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9) GraphQL getProducts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { getProducts { id name description price stockQuantity updatedAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{product_base_url}}/graphql",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10) SOAP updateStock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "updateStock"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:sto=\"http://example.com/product/stock\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <sto:UpdateStockRequest>\n      <sto:productId>1</sto:productId>\n      <sto:quantity>250</sto:quantity>\n    </sto:UpdateStockRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": {
+              "raw": "{{product_base_url}}/ws",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "ws"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12) Get Product Interaction Logs (received from Shop)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{product_base_url}}/integration/interactions",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "integration",
+                "interactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14) Product Receive Interaction (Internal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-ID",
+                "value": "req-int-product-1"
+              },
+              {
+                "key": "X-Source-Service",
+                "value": "SHOP-MS"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceService\": \"SHOP-MS\",\n  \"sourceApi\": \"/orders\",\n  \"sourceMethod\": \"POST\",\n  \"requestId\": \"req-int-product-1\",\n  \"details\": \"Manual interaction test to product\",\n  \"timestamp\": \"2026-02-08T00:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{product_base_url}}/integration/interactions",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "integration",
+                "interactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "16) Product WSDL",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{product_base_url}}/ws/stock.wsdl",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "ws",
+                "stock.wsdl"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

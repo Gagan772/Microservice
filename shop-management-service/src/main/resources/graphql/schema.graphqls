@@ -1,0 +1,12 @@
+type Query {
+  getOrders: [Order!]!
+}
+
+type Order {
+  id: ID!
+  customerId: ID!
+  productId: ID!
+  quantity: Int!
+  status: String!
+  createdAt: String!
+}
